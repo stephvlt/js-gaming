@@ -68,6 +68,11 @@ export default class GameScene extends Phaser.Scene {
 
       this.player = new Player(this, this.gameAreaWidth / 2, this.scale.height - 50);
 
+      this.events.removeAllListeners("playerDied");
+      this.events.removeAllListeners("enemyDied");
+      this.events.removeAllListeners("powerUpDropped");
+      this.events.removeAllListeners("powerUpCollected");
+
       this.events.on("playerDied", this.handlePlayerDeath, this);
       this.events.on("enemyDied", this.handleEnemyDeath, this);
       this.events.on("powerUpDropped", this.handlePowerUpDrop, this);
@@ -299,6 +304,19 @@ export default class GameScene extends Phaser.Scene {
     this.timeText.setScrollFactor(0);
     yOffset += 25;
 
+    this.add.text(this.scoreboardX + 10, yOffset, "Score", { ...textStyle, fill: "#ffdd55", fontSize: "14px" }).setScrollFactor(0);
+    yOffset += 18;
+    this.scoreText = this.add.text(this.scoreboardX + 10, yOffset, "0", { ...textStyle, fontSize: "18px", fill: "#ffffff" });
+    this.scoreText.setScrollFactor(0);
+    yOffset += 22;
+
+    const savedHighScore = Number(localStorage.getItem("highScore")) || 0;
+    this.add.text(this.scoreboardX + 10, yOffset, "Best", { ...textStyle, fill: "#aaaaaa", fontSize: "12px" }).setScrollFactor(0);
+    yOffset += 15;
+    this.highScoreText = this.add.text(this.scoreboardX + 10, yOffset, savedHighScore.toLocaleString(), { ...textStyle, fontSize: "13px", fill: "#cccccc" });
+    this.highScoreText.setScrollFactor(0);
+    yOffset += 25;
+
     this.add.text(this.scoreboardX + 10, yOffset, "FPS", { ...textStyle, fill: "#88ff88", fontSize: "12px" }).setScrollFactor(0);
     yOffset += 15;
     this.fpsText = this.add.text(this.scoreboardX + 10, yOffset, "60", { ...textStyle, fontSize: "13px", fill: "#88ff88" });
@@ -359,6 +377,18 @@ export default class GameScene extends Phaser.Scene {
 
     if (this.scoreText) {
       this.scoreText.setText(this.score.toLocaleString());
+    }
+
+    if (this.highScoreText) {
+      const savedHighScore = Number(localStorage.getItem("highScore")) || 0;
+      const displayedBest = Math.max(savedHighScore, this.score);
+      this.highScoreText.setText(displayedBest.toLocaleString());
+
+      if (this.score > savedHighScore && this.score > 0) {
+        this.highScoreText.setFill("#ffdd55");
+      } else {
+        this.highScoreText.setFill("#cccccc");
+      }
     }
   }
 
@@ -689,6 +719,8 @@ export default class GameScene extends Phaser.Scene {
   }
 
   onLevelCompleted() {
+    this.saveHighScore();
+
     this.displayMessage("LEVEL COMPLETE!\nYOU ARE VICTORIOUS!", {
       fontSize: "32px",
       fill: "#ffff00",
@@ -702,6 +734,8 @@ export default class GameScene extends Phaser.Scene {
   }
 
   triggerDebugVictory() {
+    this.saveHighScore();
+
     this.time.removeAllEvents();
 
     if (this.waveManager) {
@@ -833,12 +867,29 @@ export default class GameScene extends Phaser.Scene {
   }
 
   handleEnemyDeath(enemy) {
+    if (enemy && enemy.scoreValue) {
+      this.score += enemy.scoreValue;
+    }
+
     if (this.waveManager && enemy.waveManager === this.waveManager) {
       if (enemy.isBoss) {
         this.waveManager.onBossDefeated(enemy.enemyType);
       } else {
         this.waveManager.onEnemyDestroyed();
       }
+    }
+  }
+
+  saveHighScore() {
+    const finalScore = this.score || 0;
+    localStorage.setItem("lastScore", finalScore);
+
+    const previousBest = Number(localStorage.getItem("highScore")) || 0;
+    const isNewRecord = finalScore > previousBest;
+    localStorage.setItem("lastScoreIsNewRecord", isNewRecord ? "true" : "false");
+
+    if (isNewRecord) {
+      localStorage.setItem("highScore", finalScore);
     }
   }
 
@@ -925,6 +976,8 @@ export default class GameScene extends Phaser.Scene {
   }
 
   handlePlayerDeath() {
+    this.saveHighScore();
+
     this.player.setVelocity(0);
 
     this.physics.pause();
@@ -1063,6 +1116,9 @@ export default class GameScene extends Phaser.Scene {
       }
       if (this.enemyBullets) {
         this.enemyBullets.clear(true, true);
+      }
+      if (this.powerUps) {
+        this.powerUps.clear(true, true);
       }
 
       if (this.activeMessages) {

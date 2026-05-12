@@ -30,6 +30,8 @@ export default class Enemy extends Phaser.Physics.Arcade.Sprite {
     this.bulletDamage = config.bulletDamage || 1
     this.lastShot = 0
     this.stunTimer = 0
+
+    this.scoreValue = config.scoreValue || 0
     
     this.powerUpDropChance = config.powerUpDropChance || 0.05
     
@@ -70,7 +72,8 @@ export default class Enemy extends Phaser.Physics.Arcade.Sprite {
         shootRate: 3000,
         bulletDamage: 1,
         movementPattern: 'static',
-        powerUpDropChance: 0.08
+        powerUpDropChance: 0.08,
+        scoreValue: 10
       },
       tough: {
         texture: 'tough',
@@ -82,7 +85,8 @@ export default class Enemy extends Phaser.Physics.Arcade.Sprite {
         shootRate: 2500,
         bulletDamage: 1,
         movementPattern: 'static',
-        powerUpDropChance: 0.2
+        powerUpDropChance: 0.2,
+        scoreValue: 30
       },
       miniboss: {
         texture: 'miniboss',
@@ -94,7 +98,8 @@ export default class Enemy extends Phaser.Physics.Arcade.Sprite {
         shootRate: 1500,
         bulletDamage: 2,
         movementPattern: 'horizontal',
-        powerUpDropChance: 0.3
+        powerUpDropChance: 0.3,
+        scoreValue: 150
       },
       boss: {
         texture: 'boss',
@@ -106,7 +111,8 @@ export default class Enemy extends Phaser.Physics.Arcade.Sprite {
         shootRate: 1000,
         bulletDamage: 3,
         movementPattern: 'complex',
-        powerUpDropChance: 0.50
+        powerUpDropChance: 0.50,
+        scoreValue: 500
       }
     }
     
