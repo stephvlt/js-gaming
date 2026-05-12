@@ -7,6 +7,7 @@ import MenuScene from './scenes/MenuScene.js'
 import PlayMenuScene from './scenes/PlayMenuScene.js'
 import SettingsScene from './scenes/SettingsScene.js'
 import PauseScene from './scenes/PauseScene.js'
+import LeaderboardScene from './scenes/LeaderboardScene.js'
 
 const debugEnabled = localStorage.getItem('debugMode') === 'true'
 
@@ -26,6 +27,7 @@ const config = {
     MenuScene,
     PlayMenuScene,
     SettingsScene,
+    LeaderboardScene,
     GameScene,
     PauseScene,
     GameOverScene,

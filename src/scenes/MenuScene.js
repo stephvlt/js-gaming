@@ -75,7 +75,7 @@ export default class MenuScene extends Phaser.Scene {
       color: '#ffffff'
     }).setOrigin(0.5)
 
-    const menuOptions = ['Play', 'Settings']
+    const menuOptions = ['Play', 'Leaderboard', 'Settings']
     const spacing = 60
 
     menuOptions.forEach((option, index) => {
@@ -114,6 +114,9 @@ export default class MenuScene extends Phaser.Scene {
     switch (option) {
       case 'Play':
         this.scene.start('PlayMenuScene')
+        break
+      case 'Leaderboard':
+        this.scene.start('LeaderboardScene')
         break
       case 'Settings':
         this.scene.start('SettingsScene')

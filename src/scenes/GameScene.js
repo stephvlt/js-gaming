@@ -879,8 +879,11 @@ export default class GameScene extends Phaser.Scene {
     const finalScore = this.score || 0;
     localStorage.setItem("lastScore", finalScore);
 
-    const currentBest = Number(localStorage.getItem("highScore")) || 0;
-    if (finalScore > currentBest) {
+    const previousBest = Number(localStorage.getItem("highScore")) || 0;
+    const isNewRecord = finalScore > previousBest;
+    localStorage.setItem("lastScoreIsNewRecord", isNewRecord ? "true" : "false");
+
+    if (isNewRecord) {
       localStorage.setItem("highScore", finalScore);
     }
   }
