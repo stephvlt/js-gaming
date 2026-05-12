@@ -46,31 +46,6 @@ export default class SettingsScene extends Phaser.Scene {
     this.createVolumeControl("Main Volume", y, "mainVolume", 0);
     y += 90;
 
-    const fullscreenButton = new Buttons(this, centerX, y, "Fullscreen: OFF", {
-      fontSize: "24px",
-      color: "#ffffff",
-      hoverColor: "#00ffff",
-      backgroundColor: "transparent",
-      onClick: () => {
-        if (!this.scale.isFullscreen) {
-          this.scale.startFullscreen();
-          fullscreenButton.setText("Fullscreen: ON");
-        } else {
-          this.scale.stopFullscreen();
-          fullscreenButton.setText("Fullscreen: OFF");
-        }
-      },
-    });
-
-    fullscreenButton.on("pointerover", () => {
-      if (this.keyboardNavigation) {
-        this.keyboardNavigation.setSelectedIndex(1);
-      }
-    });
-
-    this.menuItems.push(fullscreenButton);
-    y += 50;
-
     const debugEnabled = localStorage.getItem("debugMode") === "true";
     const debugButton = new Buttons(this, centerX, y, `Debug Mode: ${debugEnabled ? "ON" : "OFF"}`, {
       fontSize: "24px",
@@ -87,7 +62,7 @@ export default class SettingsScene extends Phaser.Scene {
 
     debugButton.on("pointerover", () => {
       if (this.keyboardNavigation) {
-        this.keyboardNavigation.setSelectedIndex(2);
+        this.keyboardNavigation.setSelectedIndex(1);
       }
     });
 

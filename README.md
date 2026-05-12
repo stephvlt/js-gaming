@@ -4,6 +4,8 @@ Shoot'em up vertical développé en JavaScript avec Phaser 3, dans le cadre d'un
 
 Embarquez à bord du vaisseau, traversez 4 zones de combat de plus en plus hostiles et affrontez le boss final pour conclure l'expédition.
 
+🎮 **Jouer en ligne :** [js-gaming.vercel.app](https://js-gaming.vercel.app)
+
 ## Stack technique
 
 - **Phaser 3.90** — moteur de jeu 2D (scènes, physique Arcade, particules, audio).
