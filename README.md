@@ -36,7 +36,6 @@ Le serveur démarre sur `http://localhost:5173` (ou le port indiqué par Vite). 
 | Échap | Mettre en pause / revenir au menu |
 | G | Activation du Godmode (si vous voulez juste aller à la fin du jeu très facilement) (debug) |
 | V | Déclencher la victoire (debug) |
-| H | Afficher l'aide en jeu |
 | Entrée | Valider une sélection / saisie de pseudo |
 
 ## Règles
