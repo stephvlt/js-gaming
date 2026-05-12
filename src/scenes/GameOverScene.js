@@ -42,13 +42,29 @@ export default class GameOverScene extends Phaser.Scene {
       fontStyle: 'bold'
     }).setOrigin(0.5)
 
+    const finalScore = Number(localStorage.getItem("lastScore")) || 0
+    const highScore = Number(localStorage.getItem("highScore")) || 0
+    const isNewRecord = finalScore > 0 && finalScore >= highScore
+
+    this.add.text(centerX, centerY + 140, `Score: ${finalScore.toLocaleString()}`, {
+      fontSize: '22px',
+      color: '#ffffff',
+      fontFamily: 'monospace'
+    }).setOrigin(0.5)
+
+    this.add.text(centerX, centerY + 170, `Best: ${highScore.toLocaleString()}${isNewRecord ? '  ★ NEW RECORD' : ''}`, {
+      fontSize: '18px',
+      color: isNewRecord ? '#ffdd55' : '#aaaaaa',
+      fontFamily: 'monospace'
+    }).setOrigin(0.5)
+
     const menuOptions = [
       { text: 'Try Again', action: () => this.scene.start('GameScene') },
       { text: 'Main Menu', action: () => this.scene.start('MenuScene') }
     ]
     this.menuButtons = []
     const buttonSpacing = 60
-    const startY = centerY + 160
+    const startY = centerY + 220
 
     menuOptions.forEach((option, index) => {
       const button = new Buttons(this, centerX, startY + index * buttonSpacing, option.text, {

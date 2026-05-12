@@ -52,9 +52,14 @@ export default class EndgameScene extends Phaser.Scene {
       lineSpacing: 8
     }).setOrigin(0.5).setAlpha(0)
 
-    const statsText = this.add.text(centerX, centerY + 60, 'Mission Status: COMPLETE\nThreat Level: NEUTRALIZED\nHero Status: LEGENDARY', {
+    const finalScore = Number(localStorage.getItem("lastScore")) || 0
+    const highScore = Number(localStorage.getItem("highScore")) || 0
+    const isNewRecord = finalScore > 0 && finalScore >= highScore
+
+    const recordLine = isNewRecord ? '\n★ NEW RECORD ★' : ''
+    const statsText = this.add.text(centerX, centerY + 60, `Mission Status: COMPLETE\nFinal Score: ${finalScore.toLocaleString()}\nBest Score: ${highScore.toLocaleString()}${recordLine}`, {
       fontSize: '20px',
-      color: '#00FF00',
+      color: isNewRecord ? '#FFD700' : '#00FF00',
       align: 'center',
       fontFamily: 'monospace',
       lineSpacing: 5
