@@ -68,6 +68,11 @@ export default class GameScene extends Phaser.Scene {
 
       this.player = new Player(this, this.gameAreaWidth / 2, this.scale.height - 50);
 
+      this.events.removeAllListeners("playerDied");
+      this.events.removeAllListeners("enemyDied");
+      this.events.removeAllListeners("powerUpDropped");
+      this.events.removeAllListeners("powerUpCollected");
+
       this.events.on("playerDied", this.handlePlayerDeath, this);
       this.events.on("enemyDied", this.handleEnemyDeath, this);
       this.events.on("powerUpDropped", this.handlePowerUpDrop, this);
@@ -1111,6 +1116,9 @@ export default class GameScene extends Phaser.Scene {
       }
       if (this.enemyBullets) {
         this.enemyBullets.clear(true, true);
+      }
+      if (this.powerUps) {
+        this.powerUps.clear(true, true);
       }
 
       if (this.activeMessages) {
